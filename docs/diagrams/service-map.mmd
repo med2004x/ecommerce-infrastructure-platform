@@ -1,0 +1,9 @@
+graph LR
+    Catalog --> Projection
+    Projection --> Search
+    Checkout --> Orchestrator
+    Orchestrator --> Inventory
+    Orchestrator --> Payments
+    Orchestrator --> Fulfillment
+    Payments --> Ledger
+    Fulfillment --> Payouts

@@ -1,0 +1,8 @@
+flowchart LR
+    SellerCatalog --> NormalizeCatalog
+    NormalizeCatalog --> SearchProjection
+    CustomerCart --> OrderAccepted
+    OrderAccepted --> ReserveInventory
+    ReserveInventory --> PaymentCapture
+    PaymentCapture --> ShipOrder
+    ShipOrder --> ReleasePayout

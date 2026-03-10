@@ -1,0 +1,10 @@
+graph TD
+    Buyer --> OrderService
+    Seller --> CatalogService
+    CatalogService --> StorefrontReadModel
+    OrderService --> OrderOrchestrator
+    OrderOrchestrator --> InventoryService
+    OrderOrchestrator --> PaymentService
+    OrderOrchestrator --> FulfillmentService
+    PaymentService --> LedgerPayoutService
+    FulfillmentService --> LedgerPayoutService
