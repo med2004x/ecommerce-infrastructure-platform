@@ -1,0 +1,8 @@
+flowchart TD
+    BuyerBoundary["Buyer boundary"] --> CheckoutBoundary["Checkout boundary"]
+    SellerBoundary["Seller boundary"] --> CatalogBoundary["Catalog boundary"]
+    CheckoutBoundary --> OrchestrationBoundary["Order orchestration boundary"]
+    OrchestrationBoundary --> InventoryBoundary["Inventory boundary"]
+    OrchestrationBoundary --> PaymentBoundary["Payment boundary"]
+    OrchestrationBoundary --> FulfillmentBoundary["Fulfillment boundary"]
+    PaymentBoundary --> LedgerBoundary["Ledger and payout boundary"]

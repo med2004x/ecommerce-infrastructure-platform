@@ -10,6 +10,16 @@ Multi-vendor commerce platforms often fail when inventory, payments, and seller 
 
 See [`docs/diagrams/system-overview.mmd`](docs/diagrams/system-overview.mmd).
 
+## Documentation Index
+
+- [`docs/architecture.md`](docs/architecture.md)
+- [`docs/system-design.md`](docs/system-design.md)
+- [`docs/data-model.md`](docs/data-model.md)
+- [`docs/scaling.md`](docs/scaling.md)
+- [`docs/operations.md`](docs/operations.md)
+- [`docs/security.md`](docs/security.md)
+- Diagram pack in [`docs/diagrams/`](docs/diagrams/)
+
 ## Key Design Decisions
 
 - Orders are accepted before full fulfillment fan-out, with reservation and orchestration handling downstream consistency.

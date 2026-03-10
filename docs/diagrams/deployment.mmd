@@ -1,0 +1,36 @@
+graph TD
+    subgraph Edge
+        Storefront
+        SellerPortal
+        APIGateway
+    end
+    subgraph CommerceCore
+        CatalogService
+        InventoryService
+        OrderService
+        OrderOrchestrator
+        PaymentService
+        FulfillmentService
+        LedgerPayoutService
+    end
+    subgraph DataPlane
+        PostgreSQL
+        Kafka
+        Redis
+        OpenSearch
+        ObjectStorage
+    end
+    Storefront --> APIGateway
+    SellerPortal --> APIGateway
+    APIGateway --> CatalogService
+    APIGateway --> OrderService
+    OrderService --> OrderOrchestrator
+    OrderOrchestrator --> InventoryService
+    OrderOrchestrator --> PaymentService
+    OrderOrchestrator --> FulfillmentService
+    PaymentService --> LedgerPayoutService
+    CatalogService --> OpenSearch
+    CommerceCore --> Kafka
+    CommerceCore --> PostgreSQL
+    InventoryService --> Redis
+    LedgerPayoutService --> ObjectStorage

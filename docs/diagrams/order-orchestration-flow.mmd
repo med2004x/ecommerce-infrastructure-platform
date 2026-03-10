@@ -1,0 +1,10 @@
+sequenceDiagram
+    Buyer->>OrderService: Submit checkout
+    OrderService->>OrderOrchestrator: Open order workflow
+    OrderOrchestrator->>InventoryService: Reserve line inventory per seller
+    InventoryService-->>OrderOrchestrator: Reservation outcomes
+    OrderOrchestrator->>PaymentService: Create and capture payment intent
+    PaymentService-->>OrderOrchestrator: Capture confirmed
+    OrderOrchestrator->>FulfillmentService: Create shipments
+    FulfillmentService-->>LedgerPayoutService: Delivery confirmation
+    LedgerPayoutService-->>Seller: Release payout
